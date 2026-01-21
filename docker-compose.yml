@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: churn_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    ports:
+      - "8502:8502"
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: churn_db
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@postgres:5432/churn_db
+      DRIFT_DEFAULT_DAYS: "7"
+      MODEL_PATH: data/churn_pipeline.joblib
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:

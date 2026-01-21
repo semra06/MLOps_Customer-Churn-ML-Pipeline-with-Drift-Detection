@@ -261,4 +261,5 @@ It reflects real-world best practices and is suitable for **production-grade ML 
 
 ---
 
-👩‍💻 *Prepared for MLOps Week-10 Homework*
+![alt text](image.png)
+
